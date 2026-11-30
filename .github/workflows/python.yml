@@ -1,13 +1,13 @@
 
-name: Python Sales Automation
+name: Daily Sales Report Automation
 
 on:
-  push:
-    branches:
-      - main
+  workflow_dispatch:
+  schedule:
+    - cron: '30 3 * * *'
 
 jobs:
-  run-sales:
+  daily-sales:
     runs-on: ubuntu-latest
 
     steps:
@@ -19,5 +19,14 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run Python sales script
-        run: python sales.py
+      - name: Install libraries
+        run: pip install -r daily-sales-automation/requirements.txt
+
+      - name: Run sales report
+        run: python daily-sales-automation/sales_report.py
+
+      - name: Save Excel report
+        uses: actions/upload-artifact@v4
+        with:
+          name: Daily-Sales-Report
+          path: Daily_Sales_Report.xlsx
